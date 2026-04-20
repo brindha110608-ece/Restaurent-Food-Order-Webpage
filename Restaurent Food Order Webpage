@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Foodie's Restaurant</title>
+
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff5f6d, #c94b8c);
+    color: white;
+    text-align: center;
+}
+
+/* Header */
+header {
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+}
+
+/* Logo */
+header h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* Nav */
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    margin: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: white;
+    color: #c94b8c;
+}
+
+nav a.active {
+    background: yellow;
+    color: black;
+}
+
+/* Section */
+.section {
+    display: none;
+    padding: 70px 20px;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.active-section {
+    display: block;
+    opacity: 1;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    margin: 20px auto;
+    width: 60%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Menu items */
+.menu-item {
+    margin: 15px 0;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    transform: scale(1.1);
+    color: yellow;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(to right, yellow, orange);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.15);
+}
+
+/* Contact icons */
+.contact p {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card {
+        width: 90%;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍔 Foodie's Restaurant</h1>
+    <nav>
+        <a onclick="showPage('home', this)" class="active">Home</a>
+        <a onclick="showPage('menu', this)">Menu</a>
+        <a onclick="showPage('contact', this)">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="section active-section fade-in">
+    <h2 id="welcome"></h2>
+    <div class="card">
+        <p>✨ Enjoy premium quality food with best taste and service.</p>
+        <button onclick="placeOrder()">Order Now</button>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section fade-in">
+    <h2>🍽 Our Menu</h2>
+    <div class="card">
+        <p class="menu-item">🍕 Pizza - ₹299</p>
+        <p class="menu-item">🍔 Burger - ₹199</p>
+        <p class="menu-item">🍝 Pasta - ₹249</p>
+        <p class="menu-item">🥤 Soft Drink - ₹49</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section fade-in">
+    <h2>📞 Contact Us</h2>
+    <div class="card contact">
+        <p>📧 foodies@restaurant.com</p>
+        <p>📱 +91 9876543210</p>
+        <p>📍 Chennai, India</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Foodie's Restaurant | Designed by You 🚀</p>
+</footer>
+
+<script>
+// Navigation
+function showPage(pageId, element) {
+    let sections = document.querySelectorAll('.section');
+
+    sections.forEach(sec => sec.classList.remove('active-section'));
+
+    document.getElementById(pageId).classList.add('active-section');
+
+    let links = document.querySelectorAll('nav a');
+    links.forEach(link => link.classList.remove('active'));
+
+    element.classList.add('active');
+}
+
+// Greeting
+window.onload = function() {
+    let hour = new Date().getHours();
+    let msg = "";
+
+    if (hour < 12) msg = "🌅 Good Morning";
+    else if (hour < 18) msg = "☀️ Good Afternoon";
+    else msg = "🌙 Good Evening";
+
+    document.getElementById("welcome").innerText =
+        msg + " - Welcome to Foodie's Restaurant";
+}
+
+// Order
+function placeOrder() {
+    let items = ["Pizza", "Burger", "Pasta", "Soft Drink"];
+    let item = items[Math.floor(Math.random() * items.length)];
+
+    alert("✅ Order Successful!\nItem: " + item);
+}
+</script>
+
+</body>
+</html>
